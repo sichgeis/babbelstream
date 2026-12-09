@@ -6,6 +6,8 @@ A native macOS menu-bar app for dictating into Slack and other text fields.
 German, English, and mixed technical speech, with optional cleanup for punctuation
 and filler words. **BabbelStream never presses Enter or sends your message.**
 
+[GOALS.md](GOALS.md) says what BabbelStream is for, what good looks like, and how we weigh simplicity against extra mechanisms.
+
 ## Install
 
 **0.6.1 · Apple Silicon · macOS 13+ · Non-notarized pilot**
@@ -16,7 +18,7 @@ key. Microphone access enables recording; Accessibility enables automatic paste.
 
 This pilot is ad-hoc signed, not notarized by Apple. Use **Privacy & Security →
 Open Anyway** where permitted. Managed Macs may require IT approval.
-[Tested versions and pilot status →](docs/project-status.md)
+[Release history →](CHANGELOG.md)
 
 ### Homebrew
 
@@ -102,7 +104,7 @@ settings before the same consent prompt, disables personal fallback/direct mode,
 and requires your own API key in the app afterward. Existing connection fields
 are replaced only when these options are supplied. No API keys in shell commands.
 
-[Helper contract and validation →](docs/features/manual-install-helper/spec.md)
+[Helper boundaries and release pinning →](docs/operations.md#cutting-a-public-pilot-release)
 
 </details>
 
@@ -155,7 +157,7 @@ For manual installations, use a newer DMG or the current helper’s `--update` m
 Check Diagnostics afterward. macOS or Keychain may require approval again.
 Settings, dictionary entries, and retained recordings carry forward. If you
 installed manually, keep a rollback copy before switching to Homebrew.
-[Upgrade and rollback →](docs/homebrew-release.md#bad-release-and-rollback)
+[Rollback guidance →](docs/operations.md#rollback)
 
 ## Troubleshooting
 
@@ -184,7 +186,7 @@ Check Accessibility and keep the original app focused.
 - No telemetry, cloud sync, Slack API integration, or auto-send.
 
 Use only content and provider destinations your organization permits.
-[Privacy contract →](docs/security-privacy.md)
+[Privacy and security boundaries →](docs/architecture.md#runtime-and-security-boundaries)
 
 ## Uninstall
 
@@ -193,7 +195,7 @@ Disable launch at login if enabled, then quit. For Homebrew installations, run
 bundle. Keys, settings, dictionary, failed recordings, and optional archives remain.
 [Remove local data deliberately →](docs/getting-started.md#remove-local-data-deliberately)
 
-## Build or contribute
+## Local checks and build
 
 ```sh
 task check
@@ -201,9 +203,24 @@ scripts/build-app.sh
 ```
 
 Swift, SwiftUI, and AppKit, with pinned FluidAudio and llama.cpp native helpers
-for optional local inference. Checks use
-executable fixtures because this Command Line Tools environment cannot run XCTest.
-[Development guide →](docs/development.md)
+for optional local inference. `task check` builds the app and native helpers and
+runs the fixture-based `BabbelStreamChecks` executable plus release-tooling,
+installer, and public-hygiene checks (the local Command Line Tools environment
+cannot run `swift test`). See [docs/operations.md](docs/operations.md) for local
+install, signing, and release procedures.
 
-[Documentation](docs/README.md) · [Changelog](CHANGELOG.md) ·
-[Project status](docs/project-status.md) · [Pilot checklist](docs/homebrew-pilot-smoke-test.md)
+## Documentation
+
+The source code and `BabbelStreamChecks` are the source of truth; GitHub issues
+and merged pull requests hold task specifications, plans, and evidence.
+
+| Document | Owns |
+| --- | --- |
+| [GOALS.md](GOALS.md) | Purpose, lean trade-offs, and non-goals |
+| [AGENTS.md](AGENTS.md) | Agent workflow, checks, public hygiene, and issue/PR/release rules (`CLAUDE.md` imports it via `@AGENTS.md`) |
+| [docs/architecture.md](docs/architecture.md) | Module, subprocess, and security/privacy boundaries |
+| [docs/decisions.md](docs/decisions.md) | Explicit, non-obvious guardrails (current state only) |
+| [docs/operations.md](docs/operations.md) | Local dev, build/signing modes, GitHub Releases, Homebrew tap, helper pinning, and rollback |
+| [docs/getting-started.md](docs/getting-started.md) | End-user installation, setup, provider choices, and data removal |
+| [docs/troubleshooting.md](docs/troubleshooting.md) | Accessibility paste, missing Homebrew app, and Keychain access repairs |
+| [CHANGELOG.md](CHANGELOG.md) | User-visible changes by version |

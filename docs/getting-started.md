@@ -1,8 +1,8 @@
 # Get Started With BabbelStream
 
 Version 0.6.1 brings GPT-6 Luna cleanup and delivery reliability fixes to the Apple Silicon pilot.
-Older 0.5.1/0.5.2 downloads are withdrawn. See [current status](project-status.md)
-for evidence and remaining integration coverage.
+Older 0.5.1/0.5.2 downloads are withdrawn. See the [Changelog](../CHANGELOG.md)
+and [GitHub Releases](https://github.com/sichgeis/babbelstream/releases) for release history.
 
 ## Install the Applications copy
 
@@ -70,7 +70,16 @@ recording/processing HUD identifies direct-personal mode.
 **Test Saved Connection** is optional. Its confirmation describes one short silent
 WAV request to the saved primary transcription endpoint; the provider may bill it.
 It does not record your microphone or test real speech, cleanup or editor delivery.
-See [pilot support](pilot-support.md) for connection-state and credential details.
+Verification evidence is session-only; relaunching starts saved keys unverified,
+and changing a provider origin requires re-applying an approved key.
+
+| Connection state | Meaning |
+| --- | --- |
+| **Setup incomplete** | Primary key absent or not approved for the saved origin |
+| **Key saved, unverified** | Key presence and origin match; transcription not tested in this session |
+| **Testing saved transcription connection** | Explicit synthetic request active (dictation start paused) |
+| **Transcription connection verified** | Endpoint returned the expected transcription contract for silence |
+| **Temporarily unavailable** | Transport/reachability or eligible gateway outage during test |
 
 ## Recover without losing work
 
